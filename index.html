@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五行八字取名 · 按喜用神选字</title>
+<meta name="description" content="根据出生时间排四柱八字，看日主强弱与喜用五行，再按五行、五格、音律、字义筛选名字。纯前端运行，出生信息不上传。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1>五行八字取名</h1>
+    <p class="sub">排四柱 → 判日主强弱 → 定喜用五行 → 按五行、五格、音律、字义筛字取名。全部在浏览器本地计算，出生信息不会上传。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel form-panel">
+    <form id="form" autocomplete="off">
+      <div class="grid">
+        <label class="field">
+          <span>姓氏</span>
+          <input id="surname" type="text" maxlength="2" placeholder="如 王 / 欧阳" required>
+        </label>
+
+        <label class="field">
+          <span>姓氏康熙笔画 <em id="strokeHint"></em></span>
+          <input id="stroke" type="number" min="1" max="48" placeholder="自动带出，可手改">
+        </label>
+
+        <label class="field">
+          <span>性别</span>
+          <select id="gender">
+            <option value="a">不限</option>
+            <option value="m">男孩</option>
+            <option value="f">女孩</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>名字字数</span>
+          <select id="nameCount">
+            <option value="2">双字名（三字姓名）</option>
+            <option value="1">单字名（两字姓名）</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>出生日期（公历）</span>
+          <input id="birthDate" type="date" required>
+        </label>
+
+        <label class="field">
+          <span>出生时间（当地钟表时间）</span>
+          <input id="birthTime" type="time" required>
+        </label>
+
+        <label class="field">
+          <span>晚子时口径（23:00–23:59）</span>
+          <select id="dayBoundary">
+            <option value="midnight">日柱算当天（流派二，常用）</option>
+            <option value="zi">日柱算次日（流派一）</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>出生地经度（可选）</span>
+          <input id="longitude" type="number" step="0.01" min="70" max="140" placeholder="如 121.55，填了才启用真太阳时">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">开始取名</button>
+        <span id="msg" class="msg"></span>
+      </div>
+    </form>
+  </section>
+
+  <div id="output" hidden>
+
+    <section class="panel">
+      <h2>四柱排盘</h2>
+      <p class="meta" id="chartMeta"></p>
+      <div class="pillars" id="pillars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>五行分布</h2>
+      <div class="wuxing" id="wuxing"></div>
+      <p class="verdict" id="verdict"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>候选名字</h2>
+        <p class="meta" id="nameMeta"></p>
+      </div>
+      <div class="name-list" id="names"></div>
+    </section>
+
+    <section class="panel note">
+      <h2>怎么看这份结果</h2>
+      <ul>
+        <li><b>五行契合 40 分</b>：名字用字的五行是否落在喜用神上。这是取名最主要的一条，但喜用神的判断本身是简化的，专业命理师还会看调候、格局、通关。</li>
+        <li><b>五格数理 25 分</b>：按康熙笔画算天、人、地、外、总五格，看数理吉凶与三才生克。日本传来的体系，国内取名字典常用，但不必当成铁律。</li>
+        <li><b>音律 15 分</b>：声调是否有起伏、声母是否撞车、名字两字是否同韵。这条最实用，念起来顺不顺口一票就能否掉高分名。</li>
+        <li><b>字义 10 分 / 字形 10 分</b>：两字寓意不重复、笔画落差不过大。</li>
+        <li>机器不知道的事：家族辈分用字、方言读音、长辈名讳、生僻字上户口的麻烦——这些要自己过一遍。</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>八字排盘以 1900–2100 年节气表为界，年柱以立春、月柱以十二节交接时刻为准，已用 lunar_python 的 13480 组样本校核通过。</p>
+    <p>本工具为文化娱乐与取名参考，不构成命理咨询、医疗或任何形式的预测。</p>
+  </footer>
+
+</main>
+
+<script src="assets/solarterms.js"></script>
+<script src="assets/bazi.js"></script>
+<script src="assets/chars.js"></script>
+<script src="assets/surnames.js"></script>
+<script src="assets/shuli.js"></script>
+<script src="assets/naming.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

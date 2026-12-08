@@ -1,0 +1,248 @@
+/* 五行八字取名 —— 样式
+   配色取「宣纸 + 墨 + 五行本色」，避免高饱和撞色。 */
+
+:root {
+  --ink: #23201c;
+  --ink-2: #55504a;
+  --ink-3: #8a837a;
+  --paper: #f6f3ec;
+  --paper-2: #fffdf8;
+  --line: #e2dcd0;
+  --wood: #3f7f5c;
+  --fire: #bf4a3a;
+  --earth: #a8763a;
+  --metal: #7c8590;
+  --water: #35618f;
+  --good: #3f7f5c;
+  --mid: #a8763a;
+  --bad: #bf4a3a;
+  --shadow: 0 1px 2px rgba(35, 32, 28, .06), 0 8px 24px rgba(35, 32, 28, .05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+.site-header {
+  padding: 52px 0 28px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(1200px 320px at 12% -40%, rgba(63, 127, 92, .09), transparent 70%),
+    radial-gradient(900px 300px at 88% -30%, rgba(53, 97, 143, .09), transparent 70%);
+}
+.site-header h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  letter-spacing: .18em;
+  font-weight: 600;
+}
+.site-header .sub {
+  margin: 0;
+  color: var(--ink-2);
+  max-width: 760px;
+  font-size: 14px;
+}
+
+.panel {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 22px 0;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.panel h2::before {
+  content: "";
+  display: inline-block;
+  width: 3px; height: 13px;
+  background: var(--ink);
+  margin-right: 9px;
+  vertical-align: -1px;
+  border-radius: 2px;
+}
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.panel-head h2 { margin-bottom: 14px; }
+
+/* ---------- 表单 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 20px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-size: 13px; color: var(--ink-2); }
+.field em { font-style: normal; color: var(--ink-3); font-size: 12px; }
+input, select, button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 9px 11px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus {
+  border-color: var(--ink-3);
+  box-shadow: 0 0 0 3px rgba(53, 97, 143, .08);
+}
+.actions { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+button.primary {
+  background: var(--ink);
+  color: #fbf8f1;
+  border-color: var(--ink);
+  padding: 10px 26px;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+button.primary:hover { background: #3b3630; }
+.msg { font-size: 13px; color: var(--bad); }
+
+/* ---------- 四柱 ---------- */
+.meta { color: var(--ink-3); font-size: 13px; margin: 0 0 14px; }
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.pillar {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 12px 12px;
+  text-align: center;
+  background: #fff;
+}
+.pillar .role { font-size: 12px; color: var(--ink-3); letter-spacing: .1em; }
+.pillar .gz { margin: 8px 0 4px; font-size: 34px; line-height: 1.25; letter-spacing: .04em; }
+.pillar .gz .g, .pillar .gz .z { display: block; }
+.pillar .gz .z { font-size: 30px; opacity: .85; }
+.pillar .ny { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+.pillar .ss { font-size: 12px; color: var(--ink-2); }
+.pillar .cang { font-size: 12px; color: var(--ink-3); margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.pillar.day { border-color: #cfc6b4; background: #fffdf6; }
+
+.wx-木 { color: var(--wood); }
+.wx-火 { color: var(--fire); }
+.wx-土 { color: var(--earth); }
+.wx-金 { color: var(--metal); }
+.wx-水 { color: var(--water); }
+
+.wx-bg-木 { background: var(--wood); }
+.wx-bg-火 { background: var(--fire); }
+.wx-bg-土 { background: var(--earth); }
+.wx-bg-金 { background: var(--metal); }
+.wx-bg-水 { background: var(--water); }
+
+/* ---------- 五行条 ---------- */
+.wuxing { display: flex; flex-direction: column; gap: 10px; }
+.wx-row { display: grid; grid-template-columns: 62px 1fr 54px; align-items: center; gap: 12px; font-size: 13px; }
+.wx-row .label { color: var(--ink-2); }
+.wx-row .bar { height: 10px; background: #efe9dd; border-radius: 6px; overflow: hidden; }
+.wx-row .bar i { display: block; height: 100%; border-radius: 6px; }
+.wx-row .val { text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.verdict {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: #fbf8f0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.verdict b { color: var(--ink); }
+
+/* ---------- 名字卡 ---------- */
+.name-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.name-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.name-card.top { border-color: #cfc6b4; box-shadow: 0 2px 14px rgba(168, 118, 58, .1); }
+.nc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.nc-name { font-size: 27px; letter-spacing: .1em; line-height: 1.3; }
+.nc-py { font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+.nc-score { text-align: right; line-height: 1.1; }
+.nc-score b { font-size: 21px; font-variant-numeric: tabular-nums; }
+.nc-score span { display: block; font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+  line-height: 1.7;
+}
+.tag.wx { background: #fff; }
+.tag.tone { border-color: var(--line); color: var(--ink-3); }
+
+.wuge { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 9px; }
+.wuge span { white-space: nowrap; }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+.dot.吉 { background: var(--good); }
+.dot.半吉 { background: var(--mid); }
+.dot.凶 { background: var(--bad); }
+.sancai { font-size: 12px; color: var(--ink-2); }
+.sancai b { font-weight: 600; }
+.sancai .lv-大吉 { color: var(--good); }
+.sancai .lv-吉 { color: var(--good); }
+.sancai .lv-中平 { color: var(--mid); }
+.sancai .lv-不利 { color: var(--bad); }
+
+.meaning { font-size: 13px; color: var(--ink-2); }
+.meaning i { font-style: normal; font-size: 16px; color: var(--ink); margin-right: 2px; }
+
+details.break { font-size: 12px; color: var(--ink-3); }
+details.break summary { cursor: pointer; list-style: none; }
+details.break summary::-webkit-details-marker { display: none; }
+details.break summary::before { content: "▸ "; }
+details.break[open] summary::before { content: "▾ "; }
+.break-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; margin-top: 8px; }
+.break-grid div { background: #faf7f0; border-radius: 6px; padding: 5px 8px; }
+.break-grid b { display: block; color: var(--ink-2); font-weight: 600; }
+
+/* ---------- 说明 ---------- */
+.note ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; }
+.note li { margin-bottom: 8px; }
+.note li b { color: var(--ink); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 22px 0 60px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 620px) {
+  .site-header { padding: 34px 0 20px; }
+  .site-header h1 { font-size: 23px; }
+  .pillars { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pillar { padding: 10px 6px; }
+  .pillar .gz { font-size: 24px; }
+  .pillar .gz .z { font-size: 21px; }
+  .pillar .cang { display: none; }
+  .panel { padding: 18px 16px; }
+}
